@@ -1,0 +1,89 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kaji Valley Questionnaire</title>
+    <link rel="stylesheet" href="{% static 'CSS/questionnaire.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cat-scrollbar.css' %}">
+</head>
+<body>
+    <main class="page" id="page-content">
+        <header class="page-header">
+            <h1 class="page-header__title">
+                <img class="page-header__logo" src="{% static 'minecraft-text.png' %}" alt="Send your messages to Kaji">
+            </h1>
+        </header>
+
+        <section class="response-form" aria-labelledby="form-title">
+            <h2 id="form-title">Leave a response</h2>
+            {% for message in messages %}
+                <p class="notice{% if message.tags %} notice--{{ message.tags }}{% endif %}" role="status">{{ message }}</p>
+            {% endfor %}
+            <div class="response-form__layout">
+                <form class="response-form__fields" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-field">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <p class="form-field__error" role="alert">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <p class="form-field__error" role="alert">{{ error }}</p>
+                    {% endfor %}
+                    <button type="submit">Post response</button>
+                </form>
+                <aside class="card-preview" aria-labelledby="card-preview-title">
+                    <h3 id="card-preview-title">Live card preview</h3>
+                    <article class="card-preview__card">
+                        <img class="card-preview__theme" alt="" hidden>
+                        <div class="card-preview__content">
+                            <h4 class="card-preview__name" data-preview-name>Your name</h4>
+                            <img class="card-preview__image" data-preview-image alt="Selected image preview" hidden>
+                            <p class="card-preview__message" data-preview-message>Your message will appear here.</p>
+                        </div>
+                    </article>
+                    <div class="card-preview__themes" aria-hidden="true" hidden>
+                        {% for theme in form.fields.card_theme.queryset %}
+                            <span
+                                data-theme-id="{{ theme.pk }}"
+                                data-theme-name="{{ theme.name|slugify }}"
+                                {% if theme.image_path %}data-image-src="{% static theme.image_path %}"{% endif %}
+                            ></span>
+                        {% endfor %}
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <div
+        class="cat-scrollbar"
+        role="scrollbar"
+        tabindex="0"
+        aria-label="Page scroll position"
+        aria-controls="page-content"
+        aria-orientation="vertical"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        hidden
+    >
+        <span class="cat-scrollbar__cat" aria-hidden="true">
+            <img class="cat-scrollbar__head" src="{% static 'CatScrollbarHead.svg' %}" alt="">
+            <span class="cat-scrollbar__torso"></span>
+            <span class="cat-scrollbar__arm cat-scrollbar__arm--left"></span>
+            <span class="cat-scrollbar__arm cat-scrollbar__arm--right"></span>
+            <span class="cat-scrollbar__leg cat-scrollbar__leg--left"></span>
+            <span class="cat-scrollbar__leg cat-scrollbar__leg--right"></span>
+            <span class="cat-scrollbar__tail"></span>
+        </span>
+    </div>
+    <script src="{% static 'js/card-preview.js' %}" defer></script>
+    <script src="{% static 'js/cat-scrollbar.js' %}" defer></script>
+</body>
+</html>

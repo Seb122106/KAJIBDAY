@@ -1,0 +1,136 @@
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-scrollbar {
+    position: fixed;
+    z-index: 1000;
+    top: 14px;
+    right: 12px;
+    bottom: 14px;
+    width: 22px;
+    border: 2px solid #36592d;
+    background: rgb(41 49 47 / 82%);
+    cursor: pointer;
+    overflow: visible;
+    touch-action: none;
+}
+
+.cat-scrollbar[hidden] {
+    display: none;
+}
+
+.cat-scrollbar:focus-visible {
+    outline: 3px solid #f2d579;
+    outline-offset: 3px;
+}
+
+.cat-scrollbar__cat {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 48px;
+    height: var(--cat-height, 52px);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.cat-scrollbar__head {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    width: 40px;
+    height: 28px;
+    transform: translateX(-50%);
+}
+
+.cat-scrollbar__torso {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    width: 15px;
+    height: max(12px, calc(var(--cat-height, 52px) - 40px));
+    border: 2px solid #3d3526;
+    border-radius: 45% 45% 38% 38%;
+    background: #d99a55;
+    transform: translateX(-50%);
+}
+
+.cat-scrollbar__arm {
+    position: absolute;
+    z-index: 1;
+    top: 24px;
+    width: 5px;
+    height: 18px;
+    border: 1px solid #3d3526;
+    border-radius: 4px;
+    background: #d99a55;
+    transform-origin: top center;
+}
+
+.cat-scrollbar__arm--left {
+    left: 12px;
+    transform: rotate(7deg);
+}
+
+.cat-scrollbar__arm--right {
+    right: 12px;
+    transform: rotate(-7deg);
+}
+
+.cat-scrollbar__leg {
+    position: absolute;
+    bottom: 0;
+    width: 7px;
+    height: 18px;
+    border: 1px solid #3d3526;
+    border-radius: 4px 4px 6px 6px;
+    background: #d99a55;
+    transform-origin: top center;
+}
+
+.cat-scrollbar__leg--left {
+    left: 17px;
+    transform: rotate(12deg);
+}
+
+.cat-scrollbar__leg--right {
+    right: 17px;
+    transform: rotate(-12deg);
+}
+
+.cat-scrollbar__tail {
+    position: absolute;
+    top: 27px;
+    left: 29px;
+    width: 12px;
+    height: max(16px, calc(var(--cat-height, 52px) - 34px));
+    border-right: 3px solid #d99a55;
+    border-top: 3px solid #d99a55;
+    border-radius: 0 80% 0 0;
+}
+
+.cat-scrollbar__tail::after {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #3d3526;
+    content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-scrollbar *,
+    .cat-scrollbar *::before,
+    .cat-scrollbar *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

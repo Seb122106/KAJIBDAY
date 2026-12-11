@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'CSS/login.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cat-scrollbar.css' %}">
+</head>
+<body class="login-page">
+    <main class="arcade" id="page-content">
+        <header class="arcade__header">
+            <h1 class="arcade__title">
+                <img class="arcade__logo" src="{% static 'Kaji_Valley.png' %}" alt="Kaji Valley">
+            </h1>
+        </header>
+        <section class="login-panel" aria-label="Admin login">
+            {% for message in messages %}
+                <p class="login-error" role="alert">{{ message }}</p>
+            {% endfor %}
+            <form class="login-form" method="post">
+                {% csrf_token %}
+                <div class="login-form__field">
+                    <label for="username">USERNAME</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter username" required autofocus>
+                </div>
+                <div class="login-form__field">
+                    <label for="password">PASSWORD</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+                </div>
+                <button class="login-form__submit" type="submit">
+                    <span aria-hidden="true">▶</span> START SESSION
+                </button>
+            </form>
+            <a class="questionnaire-link" href="{% url 'questionnaire_home' %}">
+                <span class="questionnaire-link__icon" aria-hidden="true">Q</span>
+                <span class="questionnaire-link__text">
+                    <strong>GO TO QUESTIONNAIRE</strong>
+                    <small>ONLY FOR KAJI'S FRIENDS PLS</small>
+                </span>
+                <span class="questionnaire-link__arrow" aria-hidden="true">→</span>
+            </a>
+        </section>
+        <footer class="arcade__footer">Made By Yours Truly. <span aria-hidden="true">_</span></footer>
+    </main>
+    <div
+        class="cat-scrollbar"
+        role="scrollbar"
+        tabindex="0"
+        aria-label="Page scroll position"
+        aria-controls="page-content"
+        aria-orientation="vertical"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        hidden
+    >
+        <span class="cat-scrollbar__cat" aria-hidden="true">
+            <img class="cat-scrollbar__head" src="{% static 'CatScrollbarHead.svg' %}" alt="">
+            <span class="cat-scrollbar__torso"></span>
+            <span class="cat-scrollbar__arm cat-scrollbar__arm--left"></span>
+            <span class="cat-scrollbar__arm cat-scrollbar__arm--right"></span>
+            <span class="cat-scrollbar__leg cat-scrollbar__leg--left"></span>
+            <span class="cat-scrollbar__leg cat-scrollbar__leg--right"></span>
+            <span class="cat-scrollbar__tail"></span>
+        </span>
+    </div>
+    <script src="{% static 'js/cat-scrollbar.js' %}" defer></script>
+</body>
+</html>

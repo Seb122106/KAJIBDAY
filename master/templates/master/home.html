@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'CSS/master.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cat-scrollbar.css' %}">
+</head>
+<body class="master-page">
+    <main class="master" id="page-content">
+        <header class="master-header">
+        </header>
+
+        <section class="response-grid" aria-label="Community responses">
+            {% for response in responses %}
+                <article
+                    class="response-card{% if response.card_theme.image_path %} response-card--themed{% endif %}"
+                    {% if response.card_theme %}data-theme="{{ response.card_theme.name|slugify }}"{% endif %}
+                    {% if response.card_theme.image_path %}style="--card-theme-background: url('{% static response.card_theme.image_path %}')"{% endif %}
+                >
+                    <div class="response-card__content">
+                        <h2 class="response-card__name">{{ response.name }}</h2>
+                        {% if response.optional_image %}
+                            <img
+                                class="response-card__image"
+                                src="{{ response.optional_image.url }}"
+                                alt="Image shared by {{ response.name }}"
+                                loading="lazy"
+                            >
+                        {% endif %}
+                        <p class="response-card__message">{{ response.message|linebreaksbr }}</p>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="response-grid__empty">No responses have been submitted yet.</p>
+            {% endfor %}
+        </section>
+    </main>
+    {% include "master/future_message.html" %}
+    <div
+        class="cat-scrollbar"
+        role="scrollbar"
+        tabindex="0"
+        aria-label="Page scroll position"
+        aria-controls="page-content"
+        aria-orientation="vertical"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        hidden
+    >
+        <span class="cat-scrollbar__cat" aria-hidden="true">
+            <img class="cat-scrollbar__head" src="{% static 'CatScrollbarHead.svg' %}" alt="">
+            <span class="cat-scrollbar__torso"></span>
+            <span class="cat-scrollbar__arm cat-scrollbar__arm--left"></span>
+            <span class="cat-scrollbar__arm cat-scrollbar__arm--right"></span>
+            <span class="cat-scrollbar__leg cat-scrollbar__leg--left"></span>
+            <span class="cat-scrollbar__leg cat-scrollbar__leg--right"></span>
+            <span class="cat-scrollbar__tail"></span>
+        </span>
+    </div>
+    <script src="{% static 'js/cat-scrollbar.js' %}" defer></script>
+</body>
+</html>
